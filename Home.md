@@ -8,7 +8,7 @@
 用户模式下的方法有：原子操作（例如一个单一的全局变量），临界区。内核模式下的方法有：事件，信号量，互斥量。
 >
 
-#### 常用的锁的类型（[苹果资料](https://developer.apple.com/library/content/documentation/Cocoa/Conceptual/Multithreading/ThreadSafety/ThreadSafety.html)）：
+#### 常用的锁的类型（[资料](https://developer.apple.com/library/content/documentation/Cocoa/Conceptual/Multithreading/ThreadSafety/ThreadSafety.html)）：
 
 | Lock | Description | 
 | ------ |-------|
@@ -19,7 +19,7 @@
 | Spin lock[自旋锁] | A spin lock polls its lock condition repeatedly until that condition becomes true. Spin locks are most often used on multiprocessor systems where the expected wait time for a lock is small. In these situations, it is often more efficient to poll than to block the thread, which involves a context switch and the updating of thread data structures. The system does not provide any implementations of spin locks because of their polling nature, but you can easily implement them in specific situations. For information on implementing spin locks in the kernel, see Kernel Programming Guide. | 
 | Double-checked lock[双重检查锁] |A double-checked lock is an attempt to reduce the overhead of taking a lock by testing the locking criteria prior to taking the lock. Because double-checked locks are potentially unsafe, the system does not provide explicit support for them and their use is discouraged.[注意系统不显式支持该锁类型] | 
 
-### 一、简介
+### 简介
 | 类型 | 锁 | 
 | ------ |-------|
 |互斥锁| NSLock、pthread_mutex、@synchronized、NSConditionLock |
