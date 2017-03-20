@@ -228,6 +228,8 @@ GCD用于控制多线程并发的信号量，允许通过wait/signal的信号事
 >3、不支持递归
 
 
+***
+
 总结：
 
 ##### 类型的性能比较(性能从高到低)：
@@ -236,7 +238,7 @@ GCD用于控制多线程并发的信号量，允许通过wait/signal的信号事
 
 (ps:满足条件的情况下，尽量按照以上顺序选择锁类型)
 
-#####互斥情况下：
+##### 互斥情况下：
 
 pthread_mutex>NSLock>dispatch_semaphore>NSConditionLock>
 @synchronized
@@ -261,6 +263,7 @@ dispatch_semaphore >sem_t(Posix标准)
 
 
 参考资料：
+
 1、http://www.jianshu.com/p/ddbe44064ca4
 2、http://www.cocoachina.com/ios/20160129/15170.html
 3、https://bestswifter.com/ios-lock/
