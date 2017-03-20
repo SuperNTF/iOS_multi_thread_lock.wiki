@@ -29,7 +29,7 @@
 |信号量|sem_t(Posix)、dispatch_semaphore|
 
 #### 加解锁对比：
-![](https://github.com/SuperNTF/iOS_multi_thread_lock/imgs/img.png)
+![](https://github.com/SuperNTF/iOS_multi_thread_lock/blob/master/imgs/img.png)
 
 #### 互斥锁
 简介：
