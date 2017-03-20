@@ -1,14 +1,14 @@
-##iOS多线程同步工具-锁
+## iOS多线程同步工具-锁
 
 
 
-####多线程同步的方式有很多种，其中锁是很重要的也是最常用的一种方式。
+#### 多线程同步的方式有很多种，其中锁是很重要的也是最常用的一种方式。
 >[多线程的同步与互斥](http://blog.csdn.net/xp275500976/article/details/7227400)
 >线程间的同步方法大体可分为两类：用户模式和内核模式。顾名思义，内核模式就是指利用系统内核对象的单一性来进行同步，使用时需要切换内核态与用户态，而用户模式就是不需要切换到内核态，只在用户态完成操作。
 用户模式下的方法有：原子操作（例如一个单一的全局变量），临界区。内核模式下的方法有：事件，信号量，互斥量。
 >
 
-####常用的锁的类型（[苹果资料](https://developer.apple.com/library/content/documentation/Cocoa/Conceptual/Multithreading/ThreadSafety/ThreadSafety.html)）：
+#### 常用的锁的类型（[苹果资料](https://developer.apple.com/library/content/documentation/Cocoa/Conceptual/Multithreading/ThreadSafety/ThreadSafety.html)）：
 
 | Lock | Description | 
 | ------ |-------|
@@ -19,7 +19,7 @@
 | Spin lock[自旋锁] | A spin lock polls its lock condition repeatedly until that condition becomes true. Spin locks are most often used on multiprocessor systems where the expected wait time for a lock is small. In these situations, it is often more efficient to poll than to block the thread, which involves a context switch and the updating of thread data structures. The system does not provide any implementations of spin locks because of their polling nature, but you can easily implement them in specific situations. For information on implementing spin locks in the kernel, see Kernel Programming Guide. | 
 | Double-checked lock[双重检查锁] |A double-checked lock is an attempt to reduce the overhead of taking a lock by testing the locking criteria prior to taking the lock. Because double-checked locks are potentially unsafe, the system does not provide explicit support for them and their use is discouraged.[注意系统不显式支持该锁类型] | 
 
-###一、简介
+### 一、简介
 | 类型 | 锁 | 
 | ------ |-------|
 |互斥锁| NSLock、pthread_mutex、@synchronized、NSConditionLock |
@@ -28,10 +28,10 @@
 |条件|pthread_cond_t(Posix)、NSCondition|
 |信号量|sem_t(Posix)、dispatch_semaphore|
 
-####加解锁对比：
+#### 加解锁对比：
 ![](img1.png)
 
-####互斥锁
+#### 互斥锁
 简介：
 互斥锁：一种比较简单的、用于实现线程间对资源互斥访问的机制。
 开销：时间和空间开销都较低。
@@ -57,7 +57,7 @@ Objective-C同步语法能够实现对block内的代码片段加锁， 可以指
 >4、@synchronized性能较低适用于低频操作。优点是代码块清晰整洁。
 
 
-####递归锁
+#### 递归锁
 NSRecursiveLock、pthread_mutex（设置pthread_mutexattr_settype()）
 
 特性：可以在同一线程多次获得，而不会造成死锁。
@@ -72,7 +72,7 @@ NSRecursiveLock、pthread_mutex（设置pthread_mutexattr_settype()）
 >
 >3、NSRecursiveLock、pthread_mutex性能上稍有差距，推荐使用后者。
 
-####自旋锁
+#### 自旋锁
 简介：不休眠的互斥锁。
 
 特性：互斥体和信号量都是阻塞等待的对象，阻塞等待就是，如果所对象被其他线程持有，那么请求访问的线程就被加入等待队列中，因而被阻塞。被阻塞的线程就会放弃时间片，把处理器让给调度器认为可执行的下一个线程。当锁可用时，调度器会得到通知然后根据自己的判断从等待队列中取出并重新调度线程。这种方式会严重的影响性能。如果线程占有锁的时间只有短短的几个周期的时间，却还要经过两次或者更多的上下文切换，是很不值得的。自旋锁就是不会放弃处理器，而是继续重复的尝试方位所对象是否可用，这种方式称为忙等（busy-wait）。
@@ -115,7 +115,7 @@ NSRecursiveLock、pthread_mutex（设置pthread_mutexattr_settype()）
 
 >关于spin lock不安全的详细介绍在[这里](http://blog.ibireme.com/2016/01/16/spinlock_is_unsafe_in_ios/)
 
-####条件变量
+#### 条件变量
 简介:
 条件是信号量的另外一个形式。当某线程获取了锁对象，但因为某些条件没有满足，需要在这个条件上等待，直到条件满足才能够往下继续执行时，就需要用到条件锁。
 
@@ -188,7 +188,7 @@ NSRecursiveLock、pthread_mutex（设置pthread_mutexattr_settype()）
 >
 >5、不建议使用NSConditionLock。
 
-####信号量：
+#### 信号量：
 计数信号量与互斥不同，信号量不知道谁是资源的拥有者，所以在一个线程需要获得资源，而另一个线程需要释放该资源的情况下，这种情况可以使用信号量，每个信号量都关联一个整数值。递增操作始终可以成功，但是递减操作只能在信号量的结果值>=0的时候完成。
 
 注：互斥和条件变量能够满足的情况下尽量不使用信号量。信号量是比互斥和条件变量更复杂的一种同步机制，而且效率没有二者高。
@@ -230,7 +230,7 @@ GCD用于控制多线程并发的信号量，允许通过wait/signal的信号事
 
 总结：
 
-#####类型的性能比较(性能从高到低)：
+##### 类型的性能比较(性能从高到低)：
 
 自旋锁>互斥>递归>条件>信号量
 
@@ -241,19 +241,21 @@ GCD用于控制多线程并发的信号量，允许通过wait/signal的信号事
 pthread_mutex>NSLock>dispatch_semaphore>NSConditionLock>
 @synchronized
 
-#####重入情况下：
+##### 重入情况下：
 pthread_mutex>NSRecursiveLock>@synchronized
 
-#####任务有序执行：
+##### 任务有序执行：
 NSCondition>pthread_cond_t
 
 (ps:前者是后者的封装，性能上略低但是使用方便，可依据习惯选择)
 
-####多线程访问一组资源：
+#### 多线程访问一组资源：
 dispatch_semaphore >sem_t(Posix标准) 
 
 (前者使用简单方便，且前者使用的是MACH内核的API,实际使用中性能很好)
 
+
+***
 
 以上是个人理解，如果有不同意见欢迎探讨（^_^）。
 
